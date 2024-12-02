@@ -1,4 +1,5 @@
 import logging
+import math
 import time
 import random
 from random import seed, shuffle, sample
@@ -392,6 +393,9 @@ class DominationSetCalc:
         formed by applying a heuristic. The diferent proportions between these two methods
         will have in count a value of an alpha that will be the probability of the sample that is random,
         and consequently, the inverse of this probability is the part of the sample that is created with the heuristic.
+        The heuristic applied is to choose the nodes with the highest coverage within the undominated nodes,
+        if they are all already dominated and the combination is not yet of size k, it is accepted that a solution has been found,
+        and other nodes in the graph that are not yet in the combination are searched for until size k is completed.
         """
 
         # calculate execution time
@@ -409,8 +413,11 @@ class DominationSetCalc:
         basicOperations += basicOperationsMatrix # count basic operations of adjacency matrix get
 
         alpha = round(random.uniform(0.1, 1), 3) # from 10% to 100%
-        randomSamplek = round(k*alpha)
+        randomSamplek = math.ceil(k*alpha)
         basicOperations += 1
+
+        if randomSamplek > len(nodes):
+            randomSamplek = len(nodes)
 
         combination, basicOperationsCombinations = self.generateRandomCombination(nodes, randomSamplek)
         basicOperations += basicOperationsCombinations
@@ -450,30 +457,110 @@ class DominationSetCalc:
         #                 coverageUndominatedNodes[node] -= 1 # > +1 basic operation
         #                 basicOperations += 2
 
-        sortedCoverage= sorted(coverageUndominatedNodes.items(), key=lambda item: item[1], reverse=True)
+        sortedCoverage = sorted(coverageUndominatedNodes.items(), key=lambda item: item[1], reverse=True)
+        # print("Sorted coverage:", sortedCoverage)
+        idx = 0
 
-        while len(combination) < k and undominatedNodes:
-        # Check if there are still undominated nodes to consider
-            if not coverageUndominatedNodes:
+        while len(combination) < k:
+            if idx >= len(sortedCoverage):
+                # if every node is already dominated but the combination is smaller than k
+                remainingNodes = [node for node in nodes if node not in combination]
+                nodesToAdd = min(k - len(combination), len(remainingNodes))
+
+                combination.extend(remainingNodes[:nodesToAdd])
+                basicOperations += len(remainingNodes[:nodesToAdd])
                 break
 
-            nodeHeuristic = max(coverageUndominatedNodes, key=coverageUndominatedNodes.get)  # node with highest coverage
-            combination.append(nodeHeuristic)  # add node to the domination set
-            basicOperations += 2  # 1 for the 'max' operation, 1 for the 'append'
+            nodeHeuristic = sortedCoverage[idx][0]
+            # print("Node huristic:", nodeHeuristic)
+            combination.append(nodeHeuristic)
 
-            # Remove dominated nodes by the newly added node
-            for i in list(undominatedNodes):  # iterate over a copy of undominatedNodes
-                if adjMatrix[nodeHeuristic][i] == 1:  # if the new node dominates another
-                    undominatedNodes.remove(i)  # remove dominated node from undominated set
-                    if i in coverageUndominatedNodes:
-                        coverageUndominatedNodes.pop(i)  # remove the node from coverage dict
-                        basicOperations += 3  # 1 for check, 1 for removal, 1 for pop operation
+            idx += 1
+            basicOperations += 3
 
-            # Update coverage for the remaining undominated nodes
-            for i in undominatedNodes:
-                if adjMatrix[nodeHeuristic][i] == 1:  # check adjacency
-                    coverageUndominatedNodes[nodeHeuristic] -= 1  # decrease coverage for node
-                    basicOperations += 2
+        # while len(combination) < k and undominatedNodes:
+        # # Check if there are still undominated nodes to consider
+        #     if not coverageUndominatedNodes:
+        #         break
+
+        #     nodeHeuristic = max(coverageUndominatedNodes, key=coverageUndominatedNodes.get)  # node with highest coverage
+        #     combination.append(nodeHeuristic)  # add node to the domination set
+        #     basicOperations += 2  # 1 for the 'max' operation, 1 for the 'append'
+
+        #     # Remove dominated nodes by the newly added node
+        #     for i in list(undominatedNodes):  # iterate over a copy of undominatedNodes
+        #         if adjMatrix[nodeHeuristic][i] == 1:  # if the new node dominates another
+        #             undominatedNodes.remove(i)  # remove dominated node from undominated set
+        #             if i in coverageUndominatedNodes:
+        #                 coverageUndominatedNodes.pop(i)  # remove the node from coverage dict
+        #                 basicOperations += 3  # 1 for check, 1 for removal, 1 for pop operation
+
+        #     # Update coverage for the remaining undominated nodes
+        #     for i in undominatedNodes:
+        #         if adjMatrix[nodeHeuristic][i] == 1:  # check adjacency
+        #             coverageUndominatedNodes[nodeHeuristic] -= 1  # decrease coverage for node
+        #             basicOperations += 2
+
+        dominantState, basicOperationsDomination = self.verifyDomination(adjMatrix, combination)
+        basicOperations += basicOperationsDomination # count basic operations of check set domination
+        solutionsTested += 1
+
+        if dominantState:
+            return alpha, 1, combination, basicOperations, solutionsTested
+            
+        return alpha, 0, '-', basicOperations, solutionsTested
+    
+    def randomizedAlgorithm5(self, G, nodes, k):
+        """
+        Apply a randomized algorithm to check if there is a domination
+        set of size k for a given graph G with n nodes.
+        Create and verify a random combinations of nodes that have size k.
+        This approach combines a degree of randomness with some appropriate heuristics.
+        A part of the set will be created as a random sample and the rest of it will be
+        formed by applying a heuristic. The diferent proportions between these two methods
+        will have in count a value of an alpha that will be the probability of the sample that is random,
+        and consequently, the inverse of this probability is the part of the sample that is created with the heuristic.
+        The heuristic applied is to choose the nodes with the highest degree from all the available nodes
+        that are not yet in the combination, until the size k is completed.
+        """
+
+        # calculate execution time
+        start = time.time()
+
+        # calculate number of basic operations
+        basicOperations = 0
+
+        # calculate number of solutions / configurations tested
+        solutionsTested = 0
+        
+        nodes = list(G.nodes())
+        adjMatrix, basicOperationsMatrix = self.getAdjacencyMatrix(G)
+
+        basicOperations += basicOperationsMatrix # count basic operations of adjacency matrix get
+
+        alpha = round(random.uniform(0.1, 1), 3) # from 10% to 100%
+        randomSamplek = math.ceil(k*alpha)
+        basicOperations += 1
+
+        if randomSamplek > len(nodes):
+            randomSamplek = len(nodes)
+
+        combination, basicOperationsCombinations = self.generateRandomCombination(nodes, randomSamplek)
+        basicOperations += basicOperationsCombinations
+
+        degrees, basicOperationsDegrees = self.calculateNodesDegree(adjMatrix)
+        basicOperations += basicOperationsDegrees
+
+        sortedDegrees = sorted(degrees.items(), key=lambda item: item[1], reverse=True)
+        idx = 0
+
+        while len(combination) < k:
+
+            nodeHeuristic = sortedDegrees[idx][0]
+            combination.append(nodeHeuristic)
+
+            idx += 1
+            basicOperations += 3
 
         dominantState, basicOperationsDomination = self.verifyDomination(adjMatrix, combination)
         basicOperations += basicOperationsDomination # count basic operations of check set domination

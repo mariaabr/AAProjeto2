@@ -94,6 +94,21 @@ class Main:
                 'solutionsTestedR4': solutionsTestedR4,
                 'endR4': endR4
             }
+        
+        elif strategy == 'random5':
+            startR5 = time.time() # calculate execution time  
+            alpha, binaryR5, solutionR5, basicOperationsR5, solutionsTestedR5 = dominationCalc.randomizedAlgorithm5(G, nodes, k)
+            endR5 = time.time() - startR5
+
+            return {
+                'k': k,
+                'alpha': alpha,
+                'binaryR5': binaryR5,
+                'solutionR5': solutionR5,
+                'basicOperationsR5': basicOperationsR5,
+                'solutionsTestedR5': solutionsTestedR5,
+                'endR5': endR5
+            }
             
         else:
 
@@ -116,8 +131,12 @@ class Main:
             binaryR3, solutionR3, basicOperationsR3, solutionsTestedR3, endR3 = dominationCalc.randomizedAlgorithm3(G, nodes, k)
 
             startR4 = time.time() # calculate execution time  
-            alpha, binaryR4, solutionR4, basicOperationsR4, solutionsTestedR4 = dominationCalc.randomizedAlgorithm4(G, nodes, k)
+            alpha4, binaryR4, solutionR4, basicOperationsR4, solutionsTestedR4 = dominationCalc.randomizedAlgorithm4(G, nodes, k)
             endR4 = time.time() - startR4
+
+            startR5 = time.time() # calculate execution time  
+            alpha5, binaryR5, solutionR5, basicOperationsR5, solutionsTestedR5 = dominationCalc.randomizedAlgorithm5(G, nodes, k)
+            endR5 = time.time() - startR5
 
             return {
                 'k': k,
@@ -147,12 +166,18 @@ class Main:
                 'basicOperationsR3': basicOperationsR3,
                 'solutionsTestedR3': solutionsTestedR3,
                 'endR3': endR3,
-                'alpha': alpha,
+                'alpha4': alpha4,
                 'binaryR4': binaryR4,
                 'solutionR4': solutionR4,
                 'basicOperationsR4': basicOperationsR4,
                 'solutionsTestedR4': solutionsTestedR4,
-                'endR4': endR4
+                'endR4': endR4,
+                'alpha5': alpha5,
+                'binaryR5': binaryR5,
+                'solutionR5': solutionR5,
+                'basicOperationsR5': basicOperationsR5,
+                'solutionsTestedR5': solutionsTestedR5,
+                'endR5': endR5
             }
 
 if __name__ == "__main__":
@@ -171,6 +196,7 @@ if __name__ == "__main__":
     correctAnswersR2 = 0 # caluclate the number of randomized algorithm 2 correct answers
     correctAnswersR3 = 0 # caluclate the number of randomized algorithm 3 correct answers
     correctAnswersR4 = 0 # caluclate the number of randomized algorithm 4 correct answers
+    correctAnswersR5 = 0 # caluclate the number of randomized algorithm 5 correct answers
     totalNumberTests = 0 # total number of instances tested with different numbers of nodes and probabilities from the number of edges and size k
 
     resultsES = []
@@ -179,6 +205,7 @@ if __name__ == "__main__":
     resultsR2 = []
     resultsR3 = []
     resultsR4 = []
+    resultsR5 = []
 
     print("Decision problem: does G have a dominating set with k vertices?\n")
     print("all results in tables - EXPERIMENTAL ANALYSIS")
@@ -214,6 +241,10 @@ if __name__ == "__main__":
                 # check correct answers of the fourth randomized algorithm
                 if resultsRun['binaryR4'] == resultsRun['binaryES']:
                     correctAnswersR4 += 1
+
+                # check correct answers of the fifth randomized algorithm
+                if resultsRun['binaryR5'] == resultsRun['binaryES']:
+                    correctAnswersR5 += 1
 
                 totalNumberTests += 1
 
@@ -406,6 +437,40 @@ if __name__ == "__main__":
                     jsonFilepath = os.path.join('json', 'jsonSolutionsR4', filename)
                     with open(jsonFilepath, 'w') as f:
                         json.dump(list(resultsRun['solutionR4']), f)
+    
+    print(f"{'Number of vertices':<20}{'Edges Probability':<18}{'k Probability':<15}{'k':<5}{'alpha':<7}{'Solution R5':<15}{'Number of basic operations R5':<35}{'Number of solutions tested R5':<32}{'Execution time R5':<20}")
+    for i in range(len(numNodesGH)):
+        for j in range(len(edgesProbability)):
+            for n in range(len(kProbability)):
+                mainProgram = Main(graph_manager, show_graph)
+
+                nodes = numNodesGH[i]
+                edgeProb = edgesProbability[j]
+                kProb = kProbability[n]
+
+                resultsRun = mainProgram.run(nodes, edgeProb, kProb, 'random5')
+
+                print(f"{nodes:<20}{edgeProb:<18}{kProb:<15}{resultsRun['k']:<5}{resultsRun['alpha']:<7}{resultsRun['binaryR5']:<15}{resultsRun['basicOperationsR5']:<35}{resultsRun['solutionsTestedR5']:<32}{resultsRun['endR5']:<20}")
+            
+                resultR5 = [
+                    nodes,
+                    edgeProb,
+                    kProb,
+                    resultsRun['k'],
+                    resultsRun['alpha'],
+                    resultsRun['binaryR5'],
+                    resultsRun['basicOperationsR5'],
+                    resultsRun['solutionsTestedR5'],
+                    resultsRun['endR5']
+                ]
+
+                resultsR5.append(resultR5)
+
+                if resultsRun['binaryR5'] == 1:
+                    filename = f'dominatingSets{nodes}nodes{edgeProb}edgesProb{resultsRun['k']}k{resultsRun['alpha']}alphaR5.json'
+                    jsonFilepath = os.path.join('json', 'jsonSolutionsR5', filename)
+                    with open(jsonFilepath, 'w') as f:
+                        json.dump(list(resultsRun['solutionR5']), f)
 
 
     # store results in csv files
@@ -453,9 +518,17 @@ if __name__ == "__main__":
     with open(csvFilepath, 'w', newline='') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow(['Number of vertices', 'Edges Probability', 'k Probability', 'k', 'alpha', 'Solution R4', 'Number of basic operations R4', 'Number of solutions tested R4', 'Execution time R4'])
-        writer.writerows(resultsR3)
+        writer.writerows(resultsR4)
 
     print("\nResults stored in dominatingSetExperimentalAnalysisR4.csv")
+
+    csvFilepath = os.path.join('csv', 'dominationSetExperimentalAnalysisR5.csv')
+    with open(csvFilepath, 'w', newline='') as csvfile:
+        writer = csv.writer(csvfile)
+        writer.writerow(['Number of vertices', 'Edges Probability', 'k Probability', 'k', 'alpha', 'Solution R5', 'Number of basic operations R5', 'Number of solutions tested R5', 'Execution time R5'])
+        writer.writerows(resultsR5)
+
+    print("\nResults stored in dominatingSetExperimentalAnalysisR5.csv")
 
     # precision formula: number of correct answers / total number of instances tested >> calculated after many tries
 
@@ -478,3 +551,7 @@ if __name__ == "__main__":
     # calculation of the precision of the fourth randomized algorithm
     precisionR4 = correctAnswersR4/totalNumberTests
     print("\nAccuracy of the Fourth Randomized Algorithm:", precisionR4*100, "%")
+
+    # calculation of the precision of the fifth randomized algorithm
+    precisionR5 = correctAnswersR5/totalNumberTests
+    print("\nAccuracy of the Fifth Randomized Algorithm:", precisionR5*100, "%")

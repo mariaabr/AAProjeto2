@@ -88,3 +88,94 @@ Accuracy of the Second Randomized Algorithm: 92.85714285714286 %
 Accuracy of the Third Randomized Algorithm: 97.32142857142857 %
 
 Accuracy of the Fourth Randomized Algorithm: 76.78571428571429 %
+
+----------- alterar o k, fica a combinação mais pequena --------------
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 76.78571428571429 %
+
+Accuracy of the Second Randomized Algorithm: 91.96428571428571 %
+
+Accuracy of the Third Randomized Algorithm: 99.10714285714286 %
+
+Accuracy of the Fourth Randomized Algorithm: 83.92857142857143 %
+
+------------------------------------------------------------------------------- new 4 random -------------------------------------------------------------------------------
+
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 78.57142857142857 %
+
+Accuracy of the Second Randomized Algorithm: 94.64285714285714 %
+
+Accuracy of the Third Randomized Algorithm: 100.0 %
+
+Accuracy of the Fourth Randomized Algorithm: 75.89285714285714 %
+
+----------------------------------------------------------------
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 77.67857142857143 %
+
+Accuracy of the Second Randomized Algorithm: 90.17857142857143 %
+
+Accuracy of the Third Randomized Algorithm: 97.32142857142857 %
+
+Accuracy of the Fourth Randomized Algorithm: 76.78571428571429 %
+
+----------------------------------------------------------------
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 78.57142857142857 %
+
+Accuracy of the Second Randomized Algorithm: 92.85714285714286 %
+
+Accuracy of the Third Randomized Algorithm: 96.42857142857143 %
+
+Accuracy of the Fourth Randomized Algorithm: 76.78571428571429 %
+
+------------------------------------------------------------------------------- 5 random -------------------------------------------------------------------------------
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 77.67857142857143 %
+
+Accuracy of the Second Randomized Algorithm: 92.85714285714286 %
+
+Accuracy of the Third Randomized Algorithm: 98.21428571428571 %
+
+Accuracy of the Fourth Randomized Algorithm: 80.35714285714286 %
+
+Accuracy of the Fifth Randomized Algorithm: 75.0 %
+
+----------------------------------------------------------------
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 81.25 %
+
+Accuracy of the Second Randomized Algorithm: 93.75 %
+
+Accuracy of the Third Randomized Algorithm: 98.21428571428571 %
+
+Accuracy of the Fourth Randomized Algorithm: 75.0 %
+
+Accuracy of the Fifth Randomized Algorithm: 74.10714285714286 %
+
+----------------------------------------------------------------
+
+Precision of the Greedy Heuristic: 86.60714285714286 %
+
+Accuracy of the First Randomized Algorithm: 74.10714285714286 %
+
+Accuracy of the Second Randomized Algorithm: 91.07142857142857 %
+
+Accuracy of the Third Randomized Algorithm: 100.0 %
+
+Accuracy of the Fourth Randomized Algorithm: 75.89285714285714 %
+
+Accuracy of the Fifth Randomized Algorithm: 75.89285714285714 %
