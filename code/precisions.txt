@@ -179,3 +179,67 @@ Accuracy of the Third Randomized Algorithm: 100.0 %
 Accuracy of the Fourth Randomized Algorithm: 75.89285714285714 %
 
 Accuracy of the Fifth Randomized Algorithm: 75.89285714285714 %
+
+------------------------------------------------------------------------------- accuracy results after 5 runs -------------------------------------------------------------------------------
+
+greedy Statistics:
+Average Precision: 86.61%
+Minimum Precision: 86.61%
+Maximum Precision: 86.61%
+
+random1 Statistics:
+Average Precision: 78.75%
+Minimum Precision: 74.11%
+Maximum Precision: 82.14%
+
+random2 Statistics:
+Average Precision: 94.82%
+Minimum Precision: 93.75%
+Maximum Precision: 96.43%
+
+random3 Statistics:
+Average Precision: 97.50%
+Minimum Precision: 96.43%
+Maximum Precision: 98.21%
+
+random4 Statistics:
+Average Precision: 79.11%
+Minimum Precision: 75.00%
+Maximum Precision: 81.25%
+
+random5 Statistics:
+Average Precision: 77.14%
+Minimum Precision: 75.00%
+Maximum Precision: 79.46%
+
+------------------------------------------------------------------------------- accuracy results after 5 runs complete list of nodes -------------------------------------------------------------------------------
+
+greedy Statistics:
+Average Precision: 84.38%
+Minimum Precision: 84.38%
+Maximum Precision: 84.38%
+
+random1 Statistics:
+Average Precision: 75.00%
+Minimum Precision: 73.83%
+Maximum Precision: 76.17%
+
+random2 Statistics:
+Average Precision: 90.47%
+Minimum Precision: 89.84%
+Maximum Precision: 91.02%
+
+random3 Statistics:
+Average Precision: 95.08%
+Minimum Precision: 93.75%
+Maximum Precision: 96.48%
+
+random4 Statistics:
+Average Precision: 77.42%
+Minimum Precision: 76.17%
+Maximum Precision: 78.91%
+
+random5 Statistics:
+Average Precision: 72.42%
+Minimum Precision: 71.48%
+Maximum Precision: 73.05%

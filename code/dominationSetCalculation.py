@@ -26,6 +26,7 @@ class DominationSetCalc:
 
         basicOperations = 1 # get the adjacency matrix
         adjMatrix = nx.to_numpy_array(G, dtype = int)
+        # adjMatrix = nx.adjacency_matrix(G, dtype=int)
 
         return adjMatrix, basicOperations
 
@@ -356,7 +357,7 @@ class DominationSetCalc:
 
         testedCombinations = set() # combinations already tested
 
-        for i in range(20):
+        for i in range(25):
             maxTime = time.time() - start
 
             if maxTime > 10:
@@ -390,7 +391,7 @@ class DominationSetCalc:
         Create and verify a random combinations of nodes that have size k.
         This approach combines a degree of randomness with some appropriate heuristics.
         A part of the set will be created as a random sample and the rest of it will be
-        formed by applying a heuristic. The diferent proportions between these two methods
+        formed by applying a heuristic. The different proportions between these two methods
         will have in count a value of an alpha that will be the probability of the sample that is random,
         and consequently, the inverse of this probability is the part of the sample that is created with the heuristic.
         The heuristic applied is to choose the nodes with the highest coverage within the undominated nodes,
@@ -439,24 +440,6 @@ class DominationSetCalc:
                         coverageUndominatedNodes[node] += 1 # > +1 basic operation
                         basicOperations += 2 # 1 for verification and the other one for the increment
 
-        # while len(combination) < k:
-        #     nodeHeuristic = max(coverageUndominatedNodes, key=coverageUndominatedNodes.get) # new node with higher domination coverage
-        #     combination.append(nodeHeuristic) # add node calculated by the heuristic
-        #     basicOperations += 2
-            
-        #     for i in list(undominatedNodes): # copy of undominatedNodes list so it can iterate it and than change it
-        #         if adjMatrix[nodeHeuristic][i] == 1: # new node dominate i > +1 basic operation
-        #             undominatedNodes.remove(i) # > +1 basic operation
-        #             if i in coverageUndominatedNodes:  # Verifica se o nó está no dicionário
-        #                 coverageUndominatedNodes.pop(i)
-        #                 # coverageUndominatedNodes.pop(nodeHeuristic)
-        #             basicOperations += 3 # 1 for verification, one for the increment, and the other for the pop
-
-        #     for i in undominatedNodes:
-        #         if adjMatrix[nodeHeuristic][i] == 1: # new node dominate i > +1 basic operation
-        #                 coverageUndominatedNodes[node] -= 1 # > +1 basic operation
-        #                 basicOperations += 2
-
         sortedCoverage = sorted(coverageUndominatedNodes.items(), key=lambda item: item[1], reverse=True)
         # print("Sorted coverage:", sortedCoverage)
         idx = 0
@@ -477,29 +460,6 @@ class DominationSetCalc:
 
             idx += 1
             basicOperations += 3
-
-        # while len(combination) < k and undominatedNodes:
-        # # Check if there are still undominated nodes to consider
-        #     if not coverageUndominatedNodes:
-        #         break
-
-        #     nodeHeuristic = max(coverageUndominatedNodes, key=coverageUndominatedNodes.get)  # node with highest coverage
-        #     combination.append(nodeHeuristic)  # add node to the domination set
-        #     basicOperations += 2  # 1 for the 'max' operation, 1 for the 'append'
-
-        #     # Remove dominated nodes by the newly added node
-        #     for i in list(undominatedNodes):  # iterate over a copy of undominatedNodes
-        #         if adjMatrix[nodeHeuristic][i] == 1:  # if the new node dominates another
-        #             undominatedNodes.remove(i)  # remove dominated node from undominated set
-        #             if i in coverageUndominatedNodes:
-        #                 coverageUndominatedNodes.pop(i)  # remove the node from coverage dict
-        #                 basicOperations += 3  # 1 for check, 1 for removal, 1 for pop operation
-
-        #     # Update coverage for the remaining undominated nodes
-        #     for i in undominatedNodes:
-        #         if adjMatrix[nodeHeuristic][i] == 1:  # check adjacency
-        #             coverageUndominatedNodes[nodeHeuristic] -= 1  # decrease coverage for node
-        #             basicOperations += 2
 
         dominantState, basicOperationsDomination = self.verifyDomination(adjMatrix, combination)
         basicOperations += basicOperationsDomination # count basic operations of check set domination

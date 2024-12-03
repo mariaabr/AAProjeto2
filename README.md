@@ -109,7 +109,7 @@ Given a graph G and a size k for D:
 Given a graph G and a size k for D:
 
 1. Create some **random possible combination** of **size k** of vertices of G to form a set D.
-2. Create combinations until it reaches 25 combinations or the execution time reaches 50. 
+2. Create combinations until it reaches 25 combinations or the execution time reaches 10. 
 3. **Verify** if the set **D** is a **dominating** set of G.
     - If **YES**, we have found a solution (1).
     - If **NOT**, we have not found a solution (0).
@@ -120,7 +120,18 @@ Given a graph G and a size k for D:
 
 1. Create some **random possible combination** with some **randomness degree** of **size k** of vertices of G to form a set D.
 2. **Combine** some **appropriate heuristic**.
-    - Apply the same heuristic as the first project, choosing the nodes with higher degree or with more adjacent nodes not in D.
+    - Apply the same heuristic as the first project, choosing the nodes with higher coverage over the undominated nodes.
+3. **Verify** if the set **D** is a **dominating** set of G.
+    - If **YES**, we have found a solution (1).
+    - If **NOT**, we have not found a solution (0).
+
+#### Fifth Approach
+
+Given a graph G and a size k for D:
+
+1. Create some **random possible combination** with some **randomness degree** of **size k** of vertices of G to form a set D.
+2. **Combine** some **appropriate heuristic**.
+    - Apply the same heuristic as the first project, choosing the nodes with higher degree.
 3. **Verify** if the set **D** is a **dominating** set of G.
     - If **YES**, we have found a solution (1).
     - If **NOT**, we have not found a solution (0).
